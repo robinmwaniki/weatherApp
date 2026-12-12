@@ -54,7 +54,7 @@ The following original illustrations give an overview of the interface and featu
 
 ## Weather data provider
 
-Skyline uses the [Open-Meteo Forecast API](https://open-meteo.com/en/docs) for current conditions and forecasts and the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) for city search and autocomplete. The public API requires no API key for non-commercial use, so the static GitHub Pages deployment does not need a secret or build-time credential. The free non-commercial tier currently allows up to 10,000 API calls per day. Commercial use or higher volumes require an appropriate subscription. Weather data is provided under CC BY 4.0; location data is based on GeoNames. Attribution is displayed in the app footer.
+Skyline uses the [Open-Meteo Forecast API](https://open-meteo.com/en/docs) for current conditions and forecasts and the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) for city search and autocomplete. The public API requires no API key for non-commercial use, so the static GitHub Pages deployment does not need a secret or build-time credential. Usage limits and commercial-use terms can change. Review the provider's current [terms of use](https://open-meteo.com/en/terms) before increasing request volume or using the service commercially. Weather data is provided under CC BY 4.0; location data is based on GeoNames. Attribution is displayed in the app footer.
 
 Open-Meteo API terms and quotas can change. Review the [Open-Meteo terms](https://open-meteo.com/en/terms) before using this project commercially or at higher request volumes.
 
