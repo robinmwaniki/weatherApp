@@ -1,0 +1,61 @@
+name: AgentRouter Daily Repository Review
+
+on:
+  schedule:
+    # 09:30 Africa/Nairobi (UTC+3)
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: agentrouter-daily-review-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Run daily AI repository review
+        uses: anthropics/claude-code-action@v1
+        env:
+          ANTHROPIC_BASE_URL: https://agentrouter.org/
+          ANTHROPIC_AUTH_TOKEN: ${{ secrets.AGENTROUTER_API_KEY }}
+        with:
+          anthropic_api_key: ${{ secrets.AGENTROUTER_API_KEY }}
+          prompt: |
+            You are the maintenance agent for ${{ github.repository }}.
+
+            Perform a focused, evidence-based maintenance review of this repository.
+
+            Review:
+            1. Existing tests and CI workflows; identify reproducible failures or missing meaningful coverage.
+            2. Runtime and development dependencies; identify known vulnerable or clearly outdated packages using the repository's existing package manager and lockfile.
+            3. Source code for concrete bugs, unsafe patterns, dead code that causes problems, and reliability issues.
+            4. Documentation that is materially inconsistent with current behavior.
+
+            Rules:
+            - Inspect the project and its contribution instructions before changing anything.
+            - Run the existing relevant tests and safe static checks. Do not run deployment or release commands.
+            - Do not invent findings. Every proposed fix must be supported by code, test output, or dependency audit evidence.
+            - Prefer small, related, independently reviewable changes. Do not perform broad rewrites.
+            - Do not upgrade major versions automatically. Do not change runtime versions, deployment settings, secrets, permissions, or GitHub workflow security settings.
+            - Do not modify this AI workflow.
+            - Never print, expose, or copy secrets or environment values into files, logs, comments, or PR descriptions.
+            - Do not merge pull requests or push to the default branch.
+            - If there are no worthwhile, verified changes, make no changes and report that no actionable issue was found.
+            - If fixes are justified, create a focused branch and a pull request against the repository's default branch. Include the evidence, exact tests run, and any remaining risks in the PR description.
+            - Do not claim checks passed unless you actually ran them.
+          claude_args: |
+            --max-turns 20
+            --permission-mode acceptEdits
